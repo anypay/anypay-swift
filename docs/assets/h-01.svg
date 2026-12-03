@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="64" viewBox="0 0 1280 64" role="img" aria-labelledby="title">
+  <title id="title">// 01 Get it</title>
+  <defs>
+    <linearGradient id="aps-h01-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9574F"/><stop offset="0.5" stop-color="#0077C0" stop-opacity="0.5"/><stop offset="1" stop-color="#161616" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="64" rx="10" fill="#161616"/>
+  <text x="24" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" fill="#E9574F">// 01</text>
+  <text x="96" y="41" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">Get it</text>
+  <rect x="24" y="54" width="1232" height="2" fill="url(#aps-h01-line)"/>
+  <g transform="translate(1226 14) scale(0.18)">
+      <path fill="#069354" d="M 50.5 11.0 L 67.0 21.0 L 43.0 45.0 Z"/>
+      <path fill="#0077C0" d="M 97.0 23.0 L 34.0 86.0 L 79.5 114.0 Z"/>
+      <path fill="#CEA012" d="M 124.0 47.0 L 114.0 135.0 L 99.0 150.0 Z"/>
+      <path fill="#F5C867" d="M 124.0 47.0 L 162.0 86.0 L 114.0 135.0 Z"/>
+      <path fill="#C74A43" d="M 10.5 113.0 L 97.0 151.5 L 82.0 166.5 Z"/>
+      <path fill="#E9574F" d="M 10.5 113.0 L 82.0 166.5 L 58.5 190.0 Z"/>
+      <path fill="#8D5CA7" d="M 153.0 127.0 L 114.0 166.0 L 141.5 183.0 Z"/>
+  </g>
+</svg>
