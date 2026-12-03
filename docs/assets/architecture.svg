@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"
+     role="img" aria-labelledby="title desc">
+  <title id="title">How anypay-swift is built</title>
+  <desc id="desc">anypay-spec (OpenAPI 3.1, CloudEvents JSON Schemas, test vectors) feeds a planned code generator, which produces anypay-swift. The client talks to api.anypayx.com and parses com.anypayx CloudEvents.</desc>
+  <defs>
+    <linearGradient id="aps-a-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#069354"/><stop offset="0.25" stop-color="#0077C0"/><stop offset="0.5" stop-color="#F5C867"/><stop offset="0.75" stop-color="#E9574F"/><stop offset="1" stop-color="#8D5CA7"/></linearGradient>
+    <pattern id="aps-a-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0077C0" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <clipPath id="aps-a-frame"><rect x="0" y="0" width="1200" height="320" rx="16" ry="16"/></clipPath>
+    <style><![CDATA[
+      .aps-a-dash { stroke-dasharray: 6 14; animation: aps-a-dash 2.4s linear infinite; }
+      .aps-a-pulse-0 { animation: aps-a-pulse 4.5s ease-in-out 0s infinite; }
+      .aps-a-pulse-1 { animation: aps-a-pulse 4.5s ease-in-out 0.9s infinite; }
+      .aps-a-pulse-2 { animation: aps-a-pulse 4.5s ease-in-out 1.8s infinite; }
+      .aps-a-pulse-3 { animation: aps-a-pulse 4.5s ease-in-out 2.7s infinite; }
+      .aps-a-pulse-4 { animation: aps-a-pulse 4.5s ease-in-out 2.7s infinite; }
+      .aps-a-dot { animation: aps-a-travel 4.5s linear infinite; }
+      .aps-a-dot-b { animation: aps-a-travel 4.5s linear 2.25s infinite; }
+      .aps-a-up { animation: aps-a-up 4.5s linear 2.7s infinite; }
+      .aps-a-down { animation: aps-a-down 4.5s linear 2.7s infinite; }
+      @keyframes aps-a-dash { to { stroke-dashoffset: -80; } }
+      @keyframes aps-a-pulse { 0%, 100% { opacity: 0.55; } 15% { opacity: 1; } 40% { opacity: 0.55; } }
+      @keyframes aps-a-travel { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 60% { transform: translateX(580px); opacity: 1; } 66%, 100% { transform: translateX(580px); opacity: 0; } }
+      @keyframes aps-a-up { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: 1; } 30% { transform: translate(80px,-61px); opacity: 1; } 36%, 100% { transform: translate(80px,-61px); opacity: 0; } }
+      @keyframes aps-a-down { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: 1; } 30% { transform: translate(80px,65px); opacity: 1; } 36%, 100% { transform: translate(80px,65px); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .aps-a-dash, .aps-a-pulse-0, .aps-a-pulse-1, .aps-a-pulse-2, .aps-a-pulse-3, .aps-a-pulse-4,
+        .aps-a-dot, .aps-a-dot-b, .aps-a-up, .aps-a-down { animation: none !important; }
+        .aps-a-dot, .aps-a-dot-b, .aps-a-up, .aps-a-down { opacity: 0; }
+      }
+    ]]></style>
+  </defs>
+  <g clip-path="url(#aps-a-frame)">
+    <rect width="1200" height="320" fill="#161616"/>
+    <rect width="1200" height="320" fill="url(#aps-a-grid)"/>
+    <rect x="1.5" y="1.5" width="1197" height="317" rx="14.5" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+    <text x="40" y="52" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.4" fill="#F5C867">ONE SPEC · EVERY LANGUAGE</text>
+    <text x="40" y="80" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">From contract to client</text>
+
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <path class="aps-a-dash" d="M 270 168 L 330 168" stroke="#F5C867"/>
+      <path class="aps-a-dash" d="M 560 168 L 620 168" stroke="#E9574F"/>
+      <path class="aps-a-dash" d="M 850 168 C 890 168, 890 107, 930 107" stroke="#0077C0"/>
+      <path class="aps-a-dash" d="M 850 168 C 890 168, 890 233, 930 233" stroke="#8D5CA7"/>
+    </g>
+    <circle class="aps-a-dot" cx="270" cy="168" r="5" fill="#F5C867"/>
+    <circle class="aps-a-dot-b" cx="270" cy="168" r="5" fill="#E9574F"/>
+    <circle class="aps-a-up" cx="850" cy="168" r="5" fill="#0077C0"/>
+    <circle class="aps-a-down" cx="850" cy="168" r="5" fill="#8D5CA7"/>
+
+    <g class="aps-a-pulse-0">
+      <rect x="40" y="118" width="230" height="100" rx="14" fill="#1E1E1E" stroke="#0077C0" stroke-width="2"/>
+    </g>
+    <rect x="40" y="118" width="230" height="6" rx="3" fill="#0077C0"/>
+    <text x="155" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">anypay-spec</text>
+    <text x="155" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#C8C8C8">OpenAPI 3.1 · JSON Schema</text>
+    <text x="155" y="202" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#8A8A8A">test vectors</text>
+    <g class="aps-a-pulse-1">
+      <rect x="330" y="118" width="230" height="100" rx="14" fill="#1E1E1E" stroke="#F5C867" stroke-width="2"/>
+    </g>
+    <rect x="330" y="118" width="230" height="6" rx="3" fill="#F5C867"/>
+    <text x="445" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">codegen</text>
+    <text x="445" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#C8C8C8">spec → types &amp; stubs</text>
+    <text x="445" y="202" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#8A8A8A">(planned, spec #9/#10)</text>
+    <g class="aps-a-pulse-2">
+      <rect x="620" y="118" width="230" height="100" rx="14" fill="#1E1E1E" stroke="#E9574F" stroke-width="2"/>
+    </g>
+    <rect x="620" y="118" width="230" height="6" rx="3" fill="#E9574F"/>
+    <text x="735" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">anypay-swift</text>
+    <text x="735" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#C8C8C8">Swift 6 · SwiftPM</text>
+    <text x="735" y="202" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#8A8A8A">this repository</text>
+    <rect x="930" y="70" width="230" height="74" rx="14" fill="#1E1E1E" stroke="#0077C0" stroke-width="2" class="aps-a-pulse-3"/>
+    <text x="1045" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#FFFFFF">api.anypayx.com</text>
+    <text x="1045" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#C8C8C8">REST · invoices, payments</text>
+    <rect x="930" y="196" width="230" height="74" rx="14" fill="#1E1E1E" stroke="#8D5CA7" stroke-width="2" class="aps-a-pulse-4"/>
+    <text x="1045" y="228" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#FFFFFF">com.anypayx.*</text>
+    <text x="1045" y="250" text-anchor="middle" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#C8C8C8">CloudEvents · webhooks</text>
+
+    <text x="40" y="276" font-family="ui-sans-serif, system-ui, Inter, 'Public Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#8A8A8A">Today: a hand-written placeholder client. Generated types replace it once the PHP, Go and TypeScript clients settle the API shape.</text>
+    <rect x="0" y="308" width="1200" height="12" fill="url(#aps-a-bar)"/>
+  </g>
+</svg>

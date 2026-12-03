@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: API or event contract change
+    url: https://github.com/anypay/anypay-spec/issues
+    about: Shapes of requests, responses and CloudEvents are decided in anypay-spec.
+  - name: Anypay documentation
+    url: https://www.anypayx.com/docs
+    about: Guides for merchants and developers.
